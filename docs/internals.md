@@ -820,6 +820,10 @@ drops BSS entries after about 30 s).
 - `cmd scan` / `spectrum-scan` from the controller scan every radio.
 - A background scan every 15 minutes runs only on radios with no clients and
   no mesh uplink: going off-channel, even briefly, makes clients leave.
+  `bg_scan '0'` (`-bg-scan=false`) turns it off. On a DAP-2660 (QCA9882,
+  ath10k-ct firmware 10.1) each background scan of the 5 GHz AP radio was
+  followed, within 30 s to 11 min, by "Cannot communicate with firmware" and
+  a firmware restart that drops every client on the band.
 - A **spare radio** (a phy with no interfaces in UCI) is used first: the
   daemon adds a listen-only interface `uowscan0` there, with no UCI change
   and no Wi-Fi reload, and the collector hides it from the controller.

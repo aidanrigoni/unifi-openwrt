@@ -14,9 +14,14 @@ import (
 // RF scan and neighbour list (docs/internals.md). The UniFi's "scan" and
 // "spectrum-scan" commands scan every radio; in between, a background scan
 // every 15 minutes refreshes the neighbour list, only on radios with no
-// clients and no mesh uplink.
+// clients and no mesh uplink. -bg-scan=false turns the background scan off:
+// on a QCA988x radio (ath10k-ct) each one was followed by a firmware hang
+// within minutes (DAP-2660), which drops every client on that band.
 
 const bgScanEvery = 15 * time.Minute
+
+// bgScanOn: -bg-scan.
+var bgScanOn = true
 
 type scanner struct {
 	mu       sync.Mutex
@@ -115,7 +120,7 @@ func (sc *scanner) start(ap *openwrt.Client, force, spectrum bool) {
 // background: called each loop; starts a gentle scan when due.
 func (sc *scanner) background(ap *openwrt.Client) {
 	sc.mu.Lock()
-	due := !sc.running && time.Since(sc.lastBG) >= bgScanEvery
+	due := bgScanOn && !sc.running && time.Since(sc.lastBG) >= bgScanEvery
 	rrmDue := !sc.running && time.Since(sc.lastRRM) >= 5*time.Minute
 	sc.mu.Unlock()
 	if due {

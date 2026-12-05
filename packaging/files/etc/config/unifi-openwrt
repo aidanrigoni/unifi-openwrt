@@ -13,6 +13,9 @@ config unifi 'main'
 	option profile_caps '1'
 	# beep on Locate (APs with a speaker)
 	option locate_beep '1'
+	# 1 = scan idle radios every 15 minutes for the 802.11k neighbour list;
+	# 0 = only when the controller asks (QCA988x/ath10k-ct radios hang after one)
+	option bg_scan '1'
 	# 1 = mesh: when no cable has link for 20 s, uplink over Wi-Fi to the site's mesh
 	# (UniFi meshing); the wireless uplink is dropped as soon as a cable has link
 	option mesh_uplink '0'

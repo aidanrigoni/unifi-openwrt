@@ -84,7 +84,8 @@ device.
    file: `hostname`, `profile_caps`, `locate_beep`, `mesh_uplink`,
    `ssh_port` (adoption SSH responder, default 2222), `hw_caps`,
    `inform_every`, `led_idle`, `uplink_port` (the port that is always the
-   uplink, e.g. `wan`).
+   uplink, e.g. `wan`), `bg_scan` (`0` turns off the 15-minute background
+   scan of idle radios; QCA988x radios on ath10k-ct hang after one).
 5. **Adopt.** The AP shows up in the UniFi as pending adoption, with the
    chosen model's name. Click Adopt.
 6. **Watch the log:** `logread -e uow`. It shows the adoption, every plan of
